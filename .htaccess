@@ -1,0 +1,41 @@
+# ================================================
+# ELMS deployment security - Apache/LiteSpeed
+# ================================================
+
+# ---- Force HTTPS (disabled for local development to avoid redirect loops) ----
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # RewriteCond %{HTTPS} off
+    # RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    # RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|::1)(:[0-9]+)?$
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ---- No directory browsing ----
+Options -Indexes
+
+# ---- Block sensitive / backup files ----
+<FilesMatch "\.(sql|sql\.zip|log|bak|old|orig|ini|sh|ps1|env|md|gitignore)$">
+    Require all denied
+</FilesMatch>
+
+# ---- Block config / connection files from direct web access ----
+<FilesMatch "^(db_config\.php|db\.php|db_class\.php|auth\.php|common\.php|otp_functions\.php|run_migration\.php|auto_backup\.php)$">
+    Require all denied
+</FilesMatch>
+
+# ---- Block hidden files (.htaccess, .git, etc.) ----
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# ---- Protect backups folder if ever present ----
+<IfModule mod_rewrite.c>
+    RewriteRule ^backups(/|$) - [F,L]
+</IfModule>
+
+# ---- PHP hardening (ignore silently on hosts without mod_php) ----
+<IfModule mod_php.c>
+    php_flag display_errors off
+    php_flag log_errors on
+</IfModule>

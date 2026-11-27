@@ -1,0 +1,233 @@
+/* ================================================================
+   ELMS Global Print Stylesheet
+   Include this in ALL pages: <link rel="stylesheet" href="print.css">
+   Ensures only content prints — no sidebar, header, buttons, modals
+   ================================================================ */
+
+@media print {
+    /* ── Page Setup ── */
+    @page {
+        margin: 1.5cm;
+        size: A4;
+    }
+
+    /* ── Hide ALL Navigation & UI Chrome ── */
+    /* Shared role layout (admin/accountant/director/owner/registrar/teacher/...):
+       these classes are emitted by every shared nav header, so hiding them here
+       guarantees the sidebar + top bar never print on any page that links print.css. */
+    .shared-sidebar,
+    .shared-header,
+    .shared-sidebar *,
+    .shared-header *,
+    .teacher-sidebar,
+    .teacher-header,
+    .sidebar-overlay,
+    .admin-sidebar,
+    .admin-header,
+    .header,
+    .topbar,
+    .main-navbar,
+    .main-sidebar,
+    .news-ticker,
+    .student-sidebar,
+    .student-header,
+    .student-topbar,
+    .parent-sidebar,
+    .parent-header,
+    .mobile-toggle,
+    .sidebar-overlay,
+    .vdirector-sidebar,
+    .vdirector-header,
+    .director-sidebar,
+    .director-header,
+    .accountant-sidebar,
+    .accountant-header,
+    .hrm-sidebar,
+    .hrm-header,
+    .menu-toggle {
+        display: none !important;
+    }
+
+    /* ── Hide ALL Buttons, Actions, Toolbars ── */
+    .no-print,
+    .btn,
+    .btn-print,
+    .print-actions,
+    .print-btn,
+    .action-buttons,
+    .btn-group,
+    .toolbar,
+    .filter-bar,
+    .tab-nav,
+    .tabs-nav,
+    .quick-actions,
+    .quick-actions-grid,
+    .scroll-top-btn,
+    .modal-footer,
+    .receipt-actions,
+    .hero-actions,
+    .hero-buttons,
+    .download-btns,
+    .header-actions,
+    .btn-action,
+    .actions,
+    .card-actions,
+    .table-actions,
+    [onclick*="window.print"],
+    [onclick*="print"],
+    button:not(.print-keep),
+    a.btn {
+        display: none !important;
+    }
+
+    /* ── Hide Modals Backdrop ── */
+    .modal-backdrop,
+    .sidebar-overlay.show {
+        display: none !important;
+    }
+
+    /* ── Hide Alerts & Notifications ── */
+    .alert,
+    .notification-bar,
+    .flash-message,
+    .toast {
+        display: none !important;
+    }
+
+    /* ── Hide Search & Filter Controls ── */
+    .search-bar,
+    .filter-section,
+    .filter-group,
+    input[type="search"],
+    input[type="text"][placeholder*="Search"],
+    .dataTables_filter {
+        display: none !important;
+    }
+
+    /* ── Reset Layout — Full Width ── */
+    body {
+        background: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 12px !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+
+    .main-content,
+    .content-wrapper,
+    .page-content,
+    .container,
+    .container-fluid,
+    .shared-main-content {
+        margin: 0 !important;
+        margin-left: 0 !important;
+        margin-top: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        left: 0 !important;
+        top: 0 !important;
+    }
+
+    /* ── Remove Shadows & Rounded Corners ── */
+    .card,
+    .chart-card,
+    .stat-card,
+    .table-card,
+    .att-card,
+    .panel,
+    .report-paper,
+    .receipt-modal,
+    .insight-card,
+    .class-card-item,
+    .quick-action-card,
+    .planner-card {
+        box-shadow: none !important;
+        border-radius: 4px !important;
+        break-inside: avoid;
+    }
+
+    /* ── Tables ── */
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 11px !important;
+    }
+
+    th {
+        background: #f0f0f0 !important;
+        border: 1px solid #ccc !important;
+        padding: 8px 10px !important;
+        font-weight: 700 !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    td {
+        border: 1px solid #ddd !important;
+        padding: 6px 10px !important;
+        color: #333 !important;
+    }
+
+    tr {
+        page-break-inside: avoid;
+    }
+
+    /* ── Show Print-Only Content ── */
+    .print-only {
+        display: block !important;
+    }
+
+    .print-header {
+        display: block !important;
+    }
+
+    /* ── Keep Print-Specific Areas Visible ── */
+    .print-area,
+    .printableArea,
+    .print-content,
+    .receipt-content,
+    .report-content,
+    .certificate-content,
+    .id-card-content,
+    .invoice-content,
+    .payslip-content {
+        display: block !important;
+        visibility: visible !important;
+    }
+
+    /* ── Links ── */
+    a {
+        text-decoration: none !important;
+        color: inherit !important;
+    }
+
+    a[href]:after {
+        content: none !important;
+    }
+
+    /* ── Images ── */
+    img {
+        max-width: 100% !important;
+        page-break-inside: avoid;
+    }
+
+    /* ── Page Breaks ── */
+    .page-break {
+        page-break-before: always;
+    }
+
+    .avoid-break {
+        break-inside: avoid;
+    }
+
+    /* ── Hidden Elements ── */
+    [style*="display: none"],
+    [style*="display:none"],
+    .hidden-print {
+        display: none !important;
+    }
+}
